@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "sources": {
   "bolognafiere": true,
   "bolognawelcome": true
@@ -49,21 +49,6 @@
    "id": "il-mondo-creativo-2026-11-26",
    "night_first": "2026-11-25",
    "night_last": "2026-11-28"
-  },
-  {
-   "name": "Veronafil",
-   "start": "2026-11-26",
-   "end": "2026-11-28",
-   "venue": "BolognaFiere",
-   "category": "fiera",
-   "weight": 1,
-   "source": "auto",
-   "note": "",
-   "nights_from": null,
-   "nights_to": null,
-   "id": "veronafil-2026-11-26",
-   "night_first": "2026-11-25",
-   "night_last": "2026-11-27"
   },
   {
    "name": "Expogusti",
