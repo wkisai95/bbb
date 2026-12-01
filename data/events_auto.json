@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "sources": {
   "bolognafiere": true,
   "bolognawelcome": true
@@ -364,6 +364,36 @@
    "id": "dronitaly-2027-04-07",
    "night_first": "2027-04-06",
    "night_last": "2027-04-08"
+  },
+  {
+   "name": "Exposanità",
+   "start": "2027-04-14",
+   "end": "2027-04-16",
+   "venue": "BolognaFiere",
+   "category": "fiera",
+   "weight": 3,
+   "source": "auto",
+   "note": "",
+   "nights_from": null,
+   "nights_to": null,
+   "id": "exposanita-2027-04-14",
+   "night_first": "2027-04-13",
+   "night_last": "2027-04-15"
+  },
+  {
+   "name": "Cosmofarma Exhibition",
+   "start": "2027-04-15",
+   "end": "2027-04-17",
+   "venue": "BolognaFiere",
+   "category": "fiera",
+   "weight": 3,
+   "source": "auto",
+   "note": "",
+   "nights_from": null,
+   "nights_to": null,
+   "id": "cosmofarma-exhibition-2027-04-15",
+   "night_first": "2027-04-14",
+   "night_last": "2027-04-16"
   },
   {
    "name": "HealthAbility Experience",
