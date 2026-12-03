@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "sources": {
   "bolognafiere": true,
   "bolognawelcome": true
@@ -637,21 +637,6 @@
   },
   {
    "name": "Cesare Cremonini",
-   "start": "2026-12-02",
-   "end": "2026-12-02",
-   "venue": "Unipol Arena",
-   "category": "concerto",
-   "weight": 1,
-   "source": "auto",
-   "note": "",
-   "nights_from": null,
-   "nights_to": null,
-   "id": "cesare-cremonini-2026-12-02",
-   "night_first": "2026-12-02",
-   "night_last": "2026-12-02"
-  },
-  {
-   "name": "Cesare Cremonini",
    "start": "2026-12-05",
    "end": "2026-12-06",
    "venue": "Unipol Arena",
@@ -728,7 +713,7 @@
   {
    "name": "Max Pezzali",
    "start": "2027-02-08",
-   "end": "2027-02-08",
+   "end": "2027-02-09",
    "venue": "Unipol Arena",
    "category": "concerto",
    "weight": 1,
@@ -738,7 +723,7 @@
    "nights_to": null,
    "id": "max-pezzali-2027-02-08",
    "night_first": "2027-02-08",
-   "night_last": "2027-02-08"
+   "night_last": "2027-02-09"
   },
   {
    "name": "Sfera Ebbasta",
@@ -919,6 +904,21 @@
    "id": "artie-5ive-2027-10-17",
    "night_first": "2027-10-17",
    "night_last": "2027-10-17"
+  },
+  {
+   "name": "Marracash",
+   "start": "2027-10-21",
+   "end": "2027-10-21",
+   "venue": "Unipol Arena",
+   "category": "concerto",
+   "weight": 1,
+   "source": "auto",
+   "note": "",
+   "nights_from": null,
+   "nights_to": null,
+   "id": "marracash-2027-10-21",
+   "night_first": "2027-10-21",
+   "night_last": "2027-10-21"
   },
   {
    "name": "Eros Ramazzotti",
