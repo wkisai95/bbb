@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "sources": {
   "bolognafiere": true,
   "bolognawelcome": true
@@ -544,6 +544,21 @@
    "id": "wmf-we-make-future-fiera-internazionale--2027-06-10",
    "night_first": "2027-06-09",
    "night_last": "2027-06-11"
+  },
+  {
+   "name": "C.S.I. – PARE CHE LE COSE VADANO ALTRIMENTI",
+   "start": "2027-07-03",
+   "end": "2027-07-03",
+   "venue": "Parco Nord Arena",
+   "category": "fiera",
+   "weight": 1,
+   "source": "auto",
+   "note": "",
+   "nights_from": null,
+   "nights_to": null,
+   "id": "c-s-i-pare-che-le-cose-vadano-altrimenti-2027-07-03",
+   "night_first": "2027-07-02",
+   "night_last": "2027-07-02"
   },
   {
    "name": "CERSAIE",
