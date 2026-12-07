@@ -1,25 +1,10 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "sources": {
   "bolognafiere": true,
   "bolognawelcome": true
  },
  "events": [
-  {
-   "name": "Yu‑Gi‑Oh! Championship Series Bologna 2026",
-   "start": "2026-12-04",
-   "end": "2026-12-06",
-   "venue": "BolognaFiere",
-   "category": "fiera",
-   "weight": 1,
-   "source": "auto",
-   "note": "",
-   "nights_from": null,
-   "nights_to": null,
-   "id": "yugioh-championship-series-bologna-2026-2026-12-04",
-   "night_first": "2026-12-03",
-   "night_last": "2026-12-05"
-  },
   {
    "name": "MARCA by BolognaFiere & ADM 2027",
    "start": "2027-01-13",
@@ -649,21 +634,6 @@
    "id": "pestmed-2028-03-01",
    "night_first": "2028-02-29",
    "night_last": "2028-03-02"
-  },
-  {
-   "name": "Cesare Cremonini",
-   "start": "2026-12-05",
-   "end": "2026-12-06",
-   "venue": "Unipol Arena",
-   "category": "concerto",
-   "weight": 1,
-   "source": "auto",
-   "note": "",
-   "nights_from": null,
-   "nights_to": null,
-   "id": "cesare-cremonini-2026-12-05",
-   "night_first": "2026-12-05",
-   "night_last": "2026-12-06"
   },
   {
    "name": "Irama",
