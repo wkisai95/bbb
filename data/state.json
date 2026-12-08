@@ -111,16 +111,16 @@
   "guests_filled": 0
  },
  "tile_supply_day": "2026-12-06",
- "last_scan": "2026-12-07",
+ "last_scan": "2026-12-08",
  "last_run": {
-  "date": "2026-12-07",
-  "requests": 1592,
+  "date": "2026-12-08",
+  "requests": 1590,
   "errors": 1,
-  "prices": 35631,
-  "windows": 55,
-  "census": 15,
+  "prices": 34778,
+  "windows": 51,
+  "census": 12,
   "stopped": "",
-  "secs": 2717.2
+  "secs": 2719.6
  },
  "calibration_tried": "2026-11-16"
 }
