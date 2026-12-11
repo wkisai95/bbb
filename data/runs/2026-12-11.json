@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-11",
+ "started": "2026-12-11T01:42:00Z",
+ "stopped": "",
+ "windows": 49,
+ "census": 9,
+ "prices": 34147,
+ "details": 1,
+ "phases": [
+  {
+   "name": "offerta",
+   "requests": 3,
+   "secs": 4.9
+  },
+  {
+   "name": "date seguite",
+   "requests": 1250,
+   "secs": 2181.1
+  },
+  {
+   "name": "date vicine",
+   "requests": 165,
+   "secs": 281.2
+  },
+  {
+   "name": "notti singole",
+   "requests": 21,
+   "secs": 38.4
+  },
+  {
+   "name": "date lontane ed eventi",
+   "requests": 146,
+   "secs": 243.6
+  },
+  {
+   "name": "capienze",
+   "requests": 2,
+   "secs": 16.6
+  }
+ ],
+ "single_windows": 21,
+ "track": {
+  "windows": 15,
+  "complete": 9,
+  "requests": 950,
+  "splits": 0,
+  "resplits": 90,
+  "found": 23234,
+  "expected": 23832
+ },
+ "price_extras": {
+  "prices": 50533,
+  "stripped": 0,
+  "tax": 0,
+  "cleaning": 0,
+  "service": 0,
+  "tax_eur": 0.0,
+  "cleaning_eur": 0.0,
+  "service_eur": 0.0,
+  "samples": []
+ },
+ "requests": 1589,
+ "errors": 2,
+ "error_samples": [
+  "SSLError('Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')",
+  "HTTPError('HTTP Error 410: ')"
+ ],
+ "listings": 4265,
+ "secs": 2769.1,
+ "finished": "2026-12-11T02:28:09Z",
+ "windows_planned": 66,
+ "source": "AirbnbClient"
+}

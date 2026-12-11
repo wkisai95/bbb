@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "sources": {
   "bolognafiere": true,
   "bolognawelcome": true
@@ -604,6 +604,21 @@
    "id": "refrigera-2027-2027-11-10",
    "night_first": "2027-11-09",
    "night_last": "2027-11-11"
+  },
+  {
+   "name": "HIP Italia",
+   "start": "2027-11-15",
+   "end": "2027-11-17",
+   "venue": "BolognaFiere",
+   "category": "fiera",
+   "weight": 2,
+   "source": "auto",
+   "note": "",
+   "nights_from": null,
+   "nights_to": null,
+   "id": "hip-italia-2027-11-15",
+   "night_first": "2027-11-14",
+   "night_last": "2027-11-16"
   },
   {
    "name": "I.U.C. – Italian Underground Conference",
