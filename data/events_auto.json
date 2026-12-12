@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "sources": {
   "bolognafiere": true,
   "bolognawelcome": true
@@ -212,6 +212,21 @@
    "nights_from": null,
    "nights_to": null,
    "id": "match4-business-matching-2027-02-25",
+   "night_first": "2027-02-24",
+   "night_last": "2027-02-25"
+  },
+  {
+   "name": "Be SPACE| EurAsia",
+   "start": "2027-02-25",
+   "end": "2027-02-26",
+   "venue": "Bologna Congress Center",
+   "category": "fiera",
+   "weight": 1,
+   "source": "auto",
+   "note": "",
+   "nights_from": null,
+   "nights_to": null,
+   "id": "be-space-eurasia-2027-02-25",
    "night_first": "2027-02-24",
    "night_last": "2027-02-25"
   },
@@ -559,6 +574,21 @@
    "id": "cersaie-2027-09-27",
    "night_first": "2027-09-26",
    "night_last": "2027-09-30"
+  },
+  {
+   "name": "Be SPACE| Next Africa",
+   "start": "2027-10-07",
+   "end": "2027-10-09",
+   "venue": "Bologna Congress Center",
+   "category": "fiera",
+   "weight": 1,
+   "source": "auto",
+   "note": "",
+   "nights_from": null,
+   "nights_to": null,
+   "id": "be-space-next-africa-2027-10-07",
+   "night_first": "2027-10-06",
+   "night_last": "2027-10-08"
   },
   {
    "name": "H2O",
