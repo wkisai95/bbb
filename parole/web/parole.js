@@ -144,8 +144,23 @@
     "security cameras on property": "Telecamere di sorveglianza", "noise decibel monitors on property": "Misuratori di rumore",
     "private living room": "Soggiorno privato", "shared hot tub": "Vasca idromassaggio condivisa", "private hot tub": "Vasca idromassaggio privata",
     "hammock": "Amaca", "sun loungers": "Lettini", "garden": "Giardino", "terrace": "Terrazza", "courtyard view": "Vista sul cortile",
-    "city skyline view": "Vista sulla città", "garden view": "Vista sul giardino", "mountain view": "Vista sui monti", "park view": "Vista sul parco"
+    "city skyline view": "Vista sulla città", "garden view": "Vista sul giardino", "mountain view": "Vista sui monti", "park view": "Vista sul parco",
+    "exterior security cameras on property": "Telecamere esterne", "outdoor playground": "Parco giochi all'aperto", "mosquito net": "Zanzariere",
+    "single oven": "Forno", "double oven": "Doppio forno", "convection oven": "Forno ventilato", "standalone high chair": "Seggiolone",
+    "portable heater": "Stufetta", "air fryer": "Friggitrice ad aria", "induction stove": "Piano cottura a induzione", "gas stove": "Piano cottura a gas",
+    "electric stove": "Piano cottura elettrico", "stainless steel oven": "Forno in acciaio", "stainless steel stove": "Piano cottura in acciaio",
+    "boat slip": "Posto barca", "bathroom": "Bagno", "housekeeping": "Pulizie"
   };
+  /* parole delle liste dopo i due punti ("Coffee maker: espresso machine, Nespresso") */
+  var AM_WORDS = {
+    "closet": "armadio a muro", "wardrobe": "guardaroba", "dresser": "cassettiera", "walk-in closet": "cabina armadio", "hangers": "grucce",
+    "espresso machine": "macchina per espresso", "drip coffee maker": "macchina per caffè americano", "french press": "caffettiera a pistone",
+    "pour-over coffee": "caffè filtrato", "keurig coffee machine": "Keurig", "moka pot": "moka", "pod coffee maker": "macchina a capsule"
+  };
+  function amList(t) {
+    var parts = t.split(/\s*,\s*(?:and\s+)?|\s+and\s+/).filter(Boolean).map(function (w) { return AM_WORDS[w.toLowerCase()] || w; });
+    return parts.length > 1 ? parts.slice(0, -1).join(", ") + " e " + parts[parts.length - 1] : parts.join("");
+  }
   var AM_RULES = [
     [/^fast wifi – (\d+) mbps$/i, "Wi-Fi veloce, $1 Mbps"], [/^wifi – (\d+) mbps$/i, "Wi-Fi, $1 Mbps"],
     [/^(\d+) inch hdtv with (.+)$/i, "TV HD da $1 pollici con $2"], [/^(\d+) inch hdtv$/i, "TV HD da $1 pollici"],
@@ -154,14 +169,18 @@
     [/^(.+) refrigerator$/i, "Frigorifero $1"], [/^(.+) shampoo$/i, "Shampoo $1"], [/^(.+) body soap$/i, "Sapone $1"],
     [/^(.+) conditioner$/i, "Balsamo $1"], [/^(.+) shower gel$/i, "Bagnoschiuma $1"], [/^(.+) oven$/i, "Forno $1"],
     [/^(.+) stove$/i, "Piano cottura $1"], [/^(.+) sound system(.*)$/i, "Impianto audio $1$2"],
-    [/^coffee maker: (.+)$/i, "Macchina del caffè: $1"], [/^clothing storage: (.+)$/i, "Spazio per i vestiti: $1"],
     [/^shared (.+)$/i, null], [/^private (.+)$/i, null]
   ];
   function amenity(t) {
     var k = String(t || "").trim().toLowerCase();
     if (AM[k]) return AM[k];
-    var req = /^(.+?)\s*[-\u2013]\s*available upon request$/i.exec(String(t || "").trim());
-    if (req) return amenity(req[1]) + " su richiesta";
+    var req = /^(.+?)\s*[-\u2013]\s*(available upon request|always at the listing)$/i.exec(String(t || "").trim());
+    if (req) return amenity(req[1]) + (/request/i.test(req[2]) ? " su richiesta" : " sempre disponibile");
+    var kit = /^(stainless steel )?(gas|induction|electric) (stove|oven)$/i.exec(k);
+    if (kit) return (kit[3] === "stove" ? "Piano cottura " : "Forno ") + { gas: "a gas", induction: "a induzione", electric: "elettrico" }[kit[2]] +
+      (kit[1] ? " in acciaio" : "");
+    var lst = /^(coffee maker|clothing storage): (.+)$/i.exec(String(t || "").trim());
+    if (lst) return (/coffee/i.test(lst[1]) ? "Macchina del caffè: " : "Spazio per i vestiti: ") + amList(lst[2]);
     for (var i = 0; i < AM_RULES.length; i++) {
       var r = AM_RULES[i];
       if (!r[0].test(k)) continue;
@@ -170,10 +189,52 @@
         if (AM[rest]) return AM[rest] + (/^shared/.test(k) ? " condiviso" : " privato");
         continue;
       }
-      return String(t).trim().replace(r[0], r[1]);
+      return String(t).trim().replace(r[0], r[1]).replace(/standard cable/gi, "via cavo").replace(/premium cable/gi, "pay TV");
     }
     return String(t);
   }
+
+  /* le descrizioni di Inside Airbnb sono quasi tutte in inglese: sotto la parola, il significato in italiano */
+  var GLOSS = {
+    "quiet": "tranquillo", "peaceful": "tranquillo", "silent": "silenzioso", "renovated": "ristrutturato", "newly renovated": "appena ristrutturato",
+    "historic building": "palazzo storico", "historical building": "palazzo storico", "historic": "storico", "historical": "storico",
+    "historic center": "centro storico", "historical center": "centro storico", "historic centre": "centro storico", "old town": "centro storico",
+    "stay": "soggiorno", "meters": "metri", "metres": "metri", "minutes": "minuti", "minute walk": "minuti a piedi", "walk": "a piedi",
+    "walking distance": "a pochi passi", "road": "strada", "ring road": "viali di circonvallazione", "fiber": "fibra", "fibre": "fibra",
+    "luxury": "lusso", "important": "importante", "train station": "stazione ferroviaria", "station": "stazione", "train": "treno",
+    "ground floor": "piano terra", "first floor": "primo piano", "second floor": "secondo piano", "third floor": "terzo piano", "floor": "piano",
+    "rooftops": "tetti", "rooftop": "tetti", "roofs": "tetti", "terrace": "terrazza", "balcony": "balcone", "courtyard": "cortile",
+    "private courtyard": "cortile privato", "garden": "giardino", "authentic": "autentico", "neighborhood": "quartiere", "neighbourhood": "quartiere",
+    "area": "zona", "exploring": "esplorare", "explore": "esplorare", "visit": "visitare", "visiting": "visitare", "carefully": "con cura",
+    "unlimited wi-fi": "wi-fi illimitato", "unlimited": "illimitato", "kitchen": "cucina", "fully equipped kitchen": "cucina completamente attrezzata",
+    "fully equipped": "completamente attrezzato", "equipped kitchen": "cucina attrezzata", "equipped": "attrezzato", "kitchenette": "angolo cottura",
+    "double": "matrimoniale", "double bed": "letto matrimoniale", "double sofa bed": "divano letto matrimoniale", "double sofa": "divano letto matrimoniale",
+    "single bed": "letto singolo", "single beds": "letti singoli", "queen bed": "letto queen", "king bed": "letto king",
+    "main city attractions": "principali attrazioni della città", "main city": "principali luoghi della città", "city attractions": "attrazioni della città",
+    "attractions": "attrazioni", "sofa bed": "divano letto", "sofa": "divano", "shower": "doccia", "large shower": "doccia grande", "bathtub": "vasca",
+    "accommodate": "ospitare", "accommodates": "ospita", "easy": "facile", "easily": "facilmente", "fully": "completamente", "consists": "è composto",
+    "bed": "letto", "beds": "letti", "bedroom": "camera da letto", "bedrooms": "camere da letto", "apartment located": "appartamento situato",
+    "located": "situato", "apartment": "appartamento", "flat": "appartamento", "room apartment": "appartamento di più locali", "machine": "macchina",
+    "washing machine": "lavatrice", "sleeping area": "zona notte", "sleeping": "dormire", "living area": "zona giorno", "living room": "soggiorno",
+    "table": "tavolo", "dining table": "tavolo da pranzo", "bathroom": "bagno", "bathrooms": "bagni", "private bathroom": "bagno privato",
+    "solution": "soluzione", "allows": "permette", "large wardrobe": "armadio grande", "wardrobe": "armadio", "outside": "fuori", "outdoor": "all'aperto",
+    "market": "mercato", "parking": "parcheggio", "free parking": "parcheggio gratuito", "private": "privato", "bright": "luminoso",
+    "spacious": "spazioso", "cozy": "accogliente", "cosy": "accogliente", "comfortable": "confortevole", "charming": "incantevole",
+    "elegant": "elegante", "elegance": "eleganza", "modern": "moderno", "stylish": "di stile", "lovely": "delizioso", "beautiful": "bello",
+    "wonderful": "meraviglioso", "perfect": "perfetto", "clean": "pulito", "brand new": "nuovo", "new": "nuovo", "air conditioning": "aria condizionata",
+    "heating": "riscaldamento", "dishwasher": "lavastoviglie", "coffee": "caffè", "breakfast": "colazione", "elevator": "ascensore", "lift": "ascensore",
+    "stairs": "scale", "view": "vista", "views": "vista", "studio": "monolocale", "house": "casa", "home": "casa", "central": "centrale",
+    "center": "centro", "centre": "centro", "city center": "centro città", "city centre": "centro città", "downtown": "centro",
+    "university": "università", "hospital": "ospedale", "airport": "aeroporto", "bus": "autobus", "bus stop": "fermata dell'autobus",
+    "shops": "negozi", "restaurants": "ristoranti", "supermarket": "supermercato", "two towers": "due torri", "porticoes": "portici",
+    "arcades": "portici", "guests": "ospiti", "families": "famiglie", "couples": "coppie", "business": "lavoro", "workspace": "spazio di lavoro",
+    "desk": "scrivania", "used": "usato", "access": "accesso", "independent": "indipendente", "private entrance": "ingresso privato",
+    "free": "gratuito", "included": "incluso", "towels": "asciugamani", "linen": "biancheria", "sheets": "lenzuola", "available": "disponibile",
+    "garage": "garage", "loft": "loft", "suite": "suite", "attic": "mansarda", "penthouse": "attico", "building": "palazzo", "street": "via",
+    "square": "piazza", "near": "vicino", "close": "vicino", "heart": "cuore", "city": "città", "large": "grande", "small": "piccolo",
+    "family": "famiglia", "friends": "amici", "relax": "relax", "silence": "silenzio", "light": "luce", "natural light": "luce naturale"
+  };
+  function gloss(t) { var g = GLOSS[String(t || "").toLowerCase()]; return g && g !== String(t).toLowerCase() ? g : ""; }
 
   // ------------------------------------------------------------------ elenchi di parole
   function scaleOf(r) {
@@ -188,8 +249,10 @@
   }
   function row(x, scale, o, side) {
     var d = el("details", x.netta === false ? "w trend" : "w"), s = el("summary"), name = o.tr ? o.tr(x.testo) : x.testo;
-    s.setAttribute("aria-label", name + ": " + pct(x.quota_migliori) + " dei migliori, " + pct(x.quota_altri) + " degli altri");
-    s.appendChild(el("span", "word", name));
+    var g = o.gloss ? gloss(x.testo) : "", w = el("span", "word", name);
+    s.setAttribute("aria-label", name + (g ? " (" + g + ")" : "") + ": " + pct(x.quota_migliori) + " dei migliori, " + pct(x.quota_altri) + " degli altri");
+    if (g) w.appendChild(el("small", "gloss", g));
+    s.appendChild(w);
     var nums = el("span", "nums");
     nums.appendChild(el("i", "mk d")); nums.appendChild(el("b", null, pctShort(x.quota_migliori)));
     nums.appendChild(el("i", "mk o")); nums.appendChild(el("span", null, pctShort(x.quota_altri)));
@@ -270,7 +333,8 @@
     function part(head, list, side, n) {
       var clear = list.filter(function (x) { return x.netta !== false; }), trend = list.filter(function (x) { return x.netta === false; });
       var line = function (x) {
-        return "- " + tr(x.testo) + ": " + (side === "piu" ? pct(x.quota_migliori) + " contro " + pct(x.quota_altri) : pct(x.quota_altri) + " contro " + pct(x.quota_migliori));
+        var g = o.gloss ? gloss(x.testo) : "";
+        return "- " + tr(x.testo) + (g ? " (" + g + ")" : "") + ": " + (side === "piu" ? pct(x.quota_migliori) + " contro " + pct(x.quota_altri) : pct(x.quota_altri) + " contro " + pct(x.quota_migliori));
       };
       lines.push("", head + (clear.length ? ":" : ": nessuna differenza netta."));
       clear.slice(0, n).forEach(function (x) { lines.push(line(x)); });
@@ -330,6 +394,7 @@
       " fino a " + s + " (" + num(r.host_altri) + " host), tutti con almeno " + (J.min_recensioni || AIR_MIN_REV) + " recensioni. " +
       (prefs.kind === "desc" ? "Titoli e descrizioni" : "Servizi elencati negli annunci") + " da Inside Airbnb, istantanea del " + day(J.istantanea) + "."]);
     results(v, r, { best: "oltre " + s, rest: "fino a " + s, hosts: true, examples: prefs.kind === "desc", tr: prefs.kind === "serv" ? amenity : null,
+      gloss: prefs.kind === "desc",
       noun: prefs.kind === "serv" ? "voce" : "parola", id: "air." + prefs.kind + "." + prefs.set + "." + prefs.lang,
       title: "Airbnb Bologna, " + (prefs.kind === "desc" ? "descrizioni" : "servizi") + " degli annunci con voto oltre " + s + " (" + S.nome.toLowerCase() +
         ", Inside Airbnb " + day(J.istantanea) + ")" });
@@ -346,7 +411,7 @@
     summary(v, ["Titoli di ", { b: num(T.migliori + T.altri) }, " annunci con almeno " + (J.min_recensioni || AIR_MIN_REV) + " recensioni trovati dallo scan del " +
       day(T.generato) + ": " + num(T.migliori) + " con voto oltre " + s + " e " + num(T.altri) + " fino a " + s + "." +
       (hosts ? " L'host viene dall'istantanea di Inside Airbnb, per chi c'era." : "")]);
-    results(v, T, { best: "oltre " + s, rest: "fino a " + s, hosts: hosts, examples: true, id: "air.tit",
+    results(v, T, { best: "oltre " + s, rest: "fino a " + s, hosts: hosts, examples: true, id: "air.tit", gloss: true,
       title: "Airbnb Bologna, titoli degli annunci con voto oltre " + s + " (scan del " + day(T.generato) + ")" });
   }
 
