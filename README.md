@@ -25,6 +25,12 @@ Una seconda app, [`tasse.apk`](https://github.com/wkisai95/bbb/raw/apk-tasse/tas
 codice di un proprietario (o del gestore) e calcola imposta sostitutiva e INPS in regime forfettario, la gestione e
 quanto resta al proprietario. Dettagli in [`tasse/README.md`](tasse/README.md).
 
+## App Parole
+
+Una terza app, [`parole.apk`](https://github.com/wkisai95/bbb/raw/apk-parole/parole.apk), trova le parole e i servizi
+che compaiono più spesso negli annunci con voto oltre 4,8 su Airbnb (descrizioni e servizi da Inside Airbnb, titoli
+dallo scan) e oltre 8 su Booking (annunci importati da file). Dettagli in [`parole/README.md`](parole/README.md).
+
 ## Le strategie
 
 - **Massima resa.** Per ogni notte sceglie il prezzo che rende massimo il guadagno atteso (prezzo, meno la

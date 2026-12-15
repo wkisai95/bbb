@@ -11,7 +11,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from . import insideairbnb, model, publish, scan
+from . import insideairbnb, model, parole, publish, scan
 from .config import load_settings
 from .store import Store
 
@@ -86,6 +86,11 @@ def main(argv=None) -> int:
         m = model.build(store, cfg, today, log)
         status = publish.publish(store, m, today, run, cfg, log)
         log(f"pubblicato: modello={'sì' if m else 'no'}, avvisi={status['warnings']}")
+        if not args.no_inside:
+            try:                     # app Parole: non deve mai fermare lo scan
+                parole.update(store, cfg, today, log)
+            except Exception as e:  # noqa: BLE001
+                log(f"parole: errore {e!r}"[:300])
 
     if args.cmd in ("all", "backup"):
         publish.make_backup(store, os.path.join(args.out, "backup", "bbb-backup.zip"), log)

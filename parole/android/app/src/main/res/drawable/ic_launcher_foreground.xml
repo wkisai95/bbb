@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tre righe di testo; nella seconda una parola evidenziata in oro, come le stelle dei voti -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#D9D5FA" android:pathData="M35,37h38a3,3 0 0 1 0,6h-38a3,3 0 0 1 0,-6z" />
+    <path android:fillColor="#D9D5FA" android:pathData="M35,51h9a3,3 0 0 1 0,6h-9a3,3 0 0 1 0,-6z" />
+    <path android:fillColor="#F2C14E" android:pathData="M53,49h20a4,4 0 0 1 0,10h-20a4,4 0 0 1 0,-10z" />
+    <path android:fillColor="#D9D5FA" android:pathData="M35,65h26a3,3 0 0 1 0,6h-26a3,3 0 0 1 0,-6z" />
+</vector>

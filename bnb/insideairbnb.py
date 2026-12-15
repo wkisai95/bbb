@@ -62,8 +62,11 @@ def parse_listings(csv_bytes: bytes) -> pd.DataFrame:
     return out.drop_duplicates("id").reset_index(drop=True)
 
 
-def download(log=print) -> tuple[pd.DataFrame, str] | None:
-    """Scarica l'ultima istantanea di Bologna. None se non raggiungibile."""
+LAST_LISTINGS: dict = {}      # {"date", "bytes"}: l'ultimo elenco scaricato in questa esecuzione (lo riusa l'analisi delle parole)
+
+
+def latest_snapshot(log=print) -> dict | None:
+    """L'ultima istantanea di Bologna elencata nella pagina dei dati, o None."""
     import requests
 
     try:
@@ -71,10 +74,30 @@ def download(log=print) -> tuple[pd.DataFrame, str] | None:
         snap = find_snapshot(idx.text)
         if not snap:
             log("Inside Airbnb: nessuna istantanea di Bologna trovata nella pagina dei dati")
+        return snap
+    except Exception as e:  # noqa: BLE001
+        log(f"Inside Airbnb non raggiungibile: {e!r}"[:300])
+        return None
+
+
+def fetch_listings(snap: dict) -> bytes:
+    """Il file completo degli annunci dell'istantanea (compresso), ricordato in LAST_LISTINGS."""
+    import requests
+
+    r = requests.get(snap["listings"], headers=UA, timeout=180)
+    r.raise_for_status()
+    LAST_LISTINGS.clear()
+    LAST_LISTINGS.update({"date": snap["date"], "bytes": r.content})
+    return r.content
+
+
+def download(log=print) -> tuple[pd.DataFrame, str] | None:
+    """Scarica l'ultima istantanea di Bologna. None se non raggiungibile."""
+    try:
+        snap = latest_snapshot(log)
+        if not snap:
             return None
-        r = requests.get(snap["listings"], headers=UA, timeout=180)
-        r.raise_for_status()
-        df = parse_listings(r.content)
+        df = parse_listings(fetch_listings(snap))
         log(f"Inside Airbnb: istantanea del {snap['date']}, {len(df)} annunci")
         return df, snap["date"]
     except Exception as e:  # noqa: BLE001
