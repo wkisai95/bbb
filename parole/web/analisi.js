@@ -171,23 +171,22 @@
     var res = { migliori: rawA, altri: rawB, host_migliori: hA, host_altri: hB, soglia: soglia, provate: 0, piu: [], meno: [] };
     if (rawA < 5 || rawB < 5 || nA < 3 || nB < 3) return res;
     var minDf = Math.max(opt.minDf || 8, Math.round((opt.minQuota || 0.01) * (nA + nB)));
-    /* migliaia di parole provate insieme: alcune passerebbero z = 3 per caso. Restano quelle che superano anche il
-       controllo della quota di falsi positivi (Benjamini-Hochberg, opt.fdr, 5% se non indicato) */
-    var rows = [], tested = 0, fdr = opt.fdr == null ? 0.05 : opt.fdr;
+    /* migliaia di parole provate insieme: alcune passerebbero z = 3 per caso. Una differenza è "netta" se ha z almeno
+       opt.minZ e supera il controllo della quota di falsi positivi (Benjamini-Hochberg, opt.fdr, 5% se non indicato);
+       le altre con z almeno opt.minTendenza (1,5) restano come tendenze, che possono essere caso */
+    var rows = [], tested = 0, fdr = opt.fdr == null ? 0.05 : opt.fdr, minZ = opt.minZ || 3, minT = opt.minTendenza || 1.5;
     for (var k in cnt) {
       var c = cnt[k];
       if (c[0] + c[1] < minDf - 1e-9) continue;
       tested++;
       var s = score(c[0], nA, c[1], nB, alpha0);
-      if (Math.abs(s.z) < (opt.minZ || 3)) continue;
-      rows.push({ k: k, a: c[0], b: c[1], z: s.z, d: s.delta, p: pvalue(s.z) });
+      if (Math.abs(s.z) < Math.min(minZ, minT)) continue;
+      rows.push({ k: k, a: c[0], b: c[1], z: s.z, d: s.delta, p: pvalue(s.z), netta: false });
     }
-    if (fdr > 0 && rows.length) {
-      rows.sort(function (x, y) { return x.p - y.p; });
-      var cut = -1;
-      for (var q = 0; q < rows.length; q++) if (rows[q].p <= (q + 1) / tested * fdr) cut = q;
-      rows = rows.slice(0, cut + 1);
-    }
+    rows.sort(function (x, y) { return x.p - y.p; });
+    var cut = fdr > 0 ? -1 : rows.length - 1;
+    if (fdr > 0) for (var q = 0; q < rows.length; q++) if (rows[q].p <= (q + 1) / tested * fdr) cut = q;
+    rows.forEach(function (r, q) { r.netta = q <= cut && Math.abs(r.z) >= minZ; });
     res.provate = tested;
     /* annunci di ogni candidato: due parole che stanno quasi sempre negli stessi annunci dicono la stessa cosa */
     var cand = {};
@@ -210,17 +209,18 @@
         if (hi[i]) { la++; if (!ha[id]) { ha[id] = 1; nha++; } } else { lb++; if (!hb[id]) { hb[id] = 1; nhb++; } }
         if (hi[i] === top) mine.push(d);
       });
-      return { k: r.k, testo: pretty(raw), migliori: la, altri: lb, host_migliori: nha, host_altri: nhb,
+      return { k: r.k, testo: pretty(raw), netta: r.netta, migliori: la, altri: lb, host_migliori: nha, host_altri: nhb,
         quota_migliori: Math.round(r.a / nA * 1000) / 1000, quota_altri: Math.round(r.b / nB * 1000) / 1000, z: Math.round(r.z * 100) / 100,
         esempi: opt.esempi === false ? [] : examples(mine, raw, opt.esempi || 2), simili: simili };
     }
     /* una frase che dice la stessa cosa di una già in lista (contenuta o contenitrice con quasi gli stessi annunci, o
        quasi sempre negli stessi annunci) non si ripete: finisce tra le "simili"; tra parola e frase che la contiene
        quasi negli stessi annunci si tiene la frase, che si legge meglio ("self check-in" invece di "self") */
-    function pick(list, max, top) {
-      var chosen = [];
-      for (var i = 0; i < list.length && chosen.length < max; i++) {
+    function pick(list, max, maxT, top) {
+      var chosen = [], nS = 0, nT = 0;
+      for (var i = 0; i < list.length && (nS < max || nT < maxT); i++) {
         var r = list[i], nr = r.a + r.b, at = -1, contained = false;
+        if (r.netta ? nS >= max : nT >= maxT) continue;
         for (var j = 0; j < chosen.length && at < 0; j++) {
           var c = chosen[j].r, nc = c.a + c.b;
           var contains = (" " + r.k + " ").indexOf(" " + c.k + " ") >= 0 || (" " + c.k + " ").indexOf(" " + r.k + " ") >= 0;
@@ -228,18 +228,23 @@
           else if (overlap(r.k, c.k) >= 0.7) at = j;
         }
         var raw = form(r.k), f = pretty(raw);
-        if (at < 0) { chosen.push({ r: r, raw: raw, testo: f, simili: [] }); continue; }
+        if (at < 0) {
+          chosen.push({ r: r, raw: raw, testo: f, simili: [] });
+          if (r.netta) nS++; else nT++;
+          continue;
+        }
         var c0 = chosen[at];
-        if (contained && r.k.split(" ").length > c0.r.k.split(" ").length && nr >= 0.8 * (c0.r.a + c0.r.b)) {
+        if (contained && r.netta === c0.r.netta && r.k.split(" ").length > c0.r.k.split(" ").length && nr >= 0.8 * (c0.r.a + c0.r.b)) {
           chosen[at] = { r: r, raw: raw, testo: f, simili: [c0.testo].concat(c0.simili).slice(0, 4) };
         } else if (c0.simili.length < 4 && f !== c0.testo && c0.simili.indexOf(f) < 0) c0.simili.push(f);
       }
       return chosen.map(function (c) { return item(c.r, top, c.raw, c.simili); });
     }
+    var maxT = opt.maxTendenze == null ? 20 : opt.maxTendenze;
     rows.sort(function (x, y) { return y.z - x.z; });
-    res.piu = pick(rows.filter(function (r) { return r.z > 0; }), opt.max || 50, true);
+    res.piu = pick(rows.filter(function (r) { return r.z > 0; }), opt.max || 50, maxT, true);
     rows.sort(function (x, y) { return x.z - y.z; });
-    res.meno = pick(rows.filter(function (r) { return r.z < 0; }), opt.maxMeno || 30, false);
+    res.meno = pick(rows.filter(function (r) { return r.z < 0; }), opt.maxMeno || 30, maxT, false);
     return res;
   }
 

@@ -54,7 +54,10 @@ def test_documents_and_report():
     assert any("terrazza" in t for t in top) and any("self" in t or "check" in t for t in top), top
     assert any("rumorosa" in " ".join([x["testo"]] + x["simili"]) for x in tutte["meno"][:3]), tutte["meno"][:3]
     x = tutte["piu"][0]
-    assert 0 < x["quota_migliori"] <= 1 and x["z"] >= 3 and x["esempi"]
+    assert 0 < x["quota_migliori"] <= 1 and x["z"] >= 3 and x["esempi"] and x["netta"] is True
+    assert all(not y["netta"] or y["z"] >= 3 for y in tutte["piu"])
+    flags = [y["netta"] for y in tutte["piu"]]
+    assert flags == sorted(flags, reverse=True)          # prima le differenze nette, poi le tendenze
     assert all(len(e.replace("…", "").split()) <= 12 for e in x["esempi"])
     assert "<br" not in json.dumps(rep)
     serv = rep["insiemi"]["interi"]["servizi"]["piu"]
@@ -181,3 +184,16 @@ def test_one_host_with_many_copies_does_not_make_a_keyword(tmp_path):
     assert r["again"] and not any(t.endswith("zz") or t == "terrazz" for t in r["again"])   # forme, non radici
     assert all("Agenzia" not in e for e in r["ex"])
     assert not any(t in ("check", "self check") for t in r["checkin"])
+
+
+def test_no_difference_means_no_clear_words(tmp_path):
+    """Due gruppi scritti allo stesso modo: nessuna differenza netta, al più qualche tendenza segnata come tale."""
+    r = run_js(tmp_path, """
+    let seed = 99; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const base = "appartamento accogliente centro storico cucina bagno doccia camera letto soggiorno divano finestra vista stazione negozi piazza portici".split(" ");
+    const docs = Array.from({length: 800}, () => ({testo: Array.from({length: 30}, () => base[Math.floor(rnd() * base.length)]).join(" "),
+      voto: rnd() < 0.5 ? 4.9 : 4.6, recensioni: 20}));
+    const r = P.compare(docs, {soglia: 4.8, minRecensioni: 10, esempi: false});
+    console.log(JSON.stringify({nette: r.piu.concat(r.meno).filter(x => x.netta).length, tendenze: r.piu.concat(r.meno).filter(x => !x.netta).length,
+      zmax: Math.max(0, ...r.piu.concat(r.meno).map(x => Math.abs(x.z)))}));""")
+    assert r["nette"] == 0 and r["zmax"] < 4

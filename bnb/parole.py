@@ -22,7 +22,7 @@ import pandas as pd
 from . import insideairbnb
 from .store import Store
 
-VERSION = 2
+VERSION = 3
 SOGLIA = 4.8            # "voto superiore a 4,8"
 MIN_REV = 10            # un 5,0 su due recensioni dice poco
 ENGINE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "parole", "web", "analisi.js")
@@ -97,8 +97,9 @@ def _descriptions(store: Store, out: dict, today: date, log) -> dict | None:
     store.write_json(HOSTS, {"istantanea": got["date"], "host": {str(d["id"]): d["host"] for d in docs if d["id"] and d["host"]}},
                      compact=True)
     t = rep["insiemi"]["interi"]["lingue"]["tutte"]
-    log(f"parole: istantanea {got['date']}, {t['migliori']} interi appartamenti oltre {SOGLIA} e {t['altri']} sotto, "
-        f"{len(t['piu'])} parole dei migliori su {t.get('provate', 0)} provate")
+    nette = lambda xs: sum(1 for x in xs if x.get("netta"))
+    log(f"parole: istantanea {got['date']}, {t['migliori']} interi appartamenti oltre {SOGLIA} e {t['altri']} sotto; "
+        f"su {t.get('provate', 0)} parole provate, differenze nette {nette(t['piu'])} per i migliori e {nette(t['meno'])} per gli altri")
     return {"fonte": "Inside Airbnb", "licenza": "CC BY 4.0", "istantanea": got["date"], "annunci": len(docs),
             "con_voto": sum(1 for d in docs if d["voto"] is not None and d["recensioni"] >= MIN_REV), **rep}
 

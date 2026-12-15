@@ -81,6 +81,9 @@ button,select,input,textarea{font:inherit;color:inherit}
 .more p{margin:0 0 8px}
 .more .sim{font-size:13px;color:var(--ink3)}
 .more blockquote{margin:8px 0 0;padding:0 0 0 12px;border-left:2px solid var(--hair);font:italic 400 14.5px/1.5 var(--serif);color:var(--ink)}
+.list > h3{font:600 15px/1.3 var(--serif);margin:18px 0 0;color:var(--ink2)}
+.w.trend .word{font-weight:400;color:var(--ink2)}
+.w.trend .db .d{opacity:.6}
 .all{border:0;background:none;color:var(--accent);font-weight:600;padding:12px 2px;cursor:pointer}
 .none{font-size:14px;color:var(--ink3);padding:10px 0}
 
@@ -142,7 +145,7 @@ button,select,input,textarea{font:inherit;color:inherit}
   <details class="method" id="method">
     <summary>Come si calcola</summary>
     <p>Gli annunci si dividono in due gruppi: voto oltre la soglia (4,8 su Airbnb, 8 su Booking se non la cambi) e fino alla soglia. Su Airbnb contano solo quelli con almeno 10 recensioni, perché un 5 su due recensioni dice poco.</p>
-    <p>Per ogni parola e ogni frase di due o tre parole si conta in quanti annunci di ciascun gruppo compare. Restano quelle con una differenza che il caso difficilmente spiegherebbe: logaritmo del rapporto delle probabilità con un'informazione a priori di Dirichlet, punteggio z almeno 3.</p>
+    <p>Per ogni parola e ogni frase di due o tre parole si conta in quanti annunci di ciascun gruppo compare. La differenza è netta quando il caso difficilmente la spiegherebbe: logaritmo del rapporto delle probabilità con un'informazione a priori di Dirichlet, punteggio z almeno 3, e controllo dei falsi positivi di Benjamini-Hochberg, perché si provano centinaia di parole insieme. Le altre più forti restano come tendenze.</p>
     <p>Chi pubblica più annunci conta come un host solo: un testo copiato su quaranta appartamenti della stessa agenzia pesa quanto quello di un singolo proprietario. Le percentuali sono quindi quote di host. Luminoso, luminosa e luminosi contano insieme.</p>
     <p>Una parola più frequente tra i migliori non è per forza la causa del voto: spesso indica qualcosa che l'alloggio ha davvero, come una terrazza o il self check-in, e che piace agli ospiti.</p>
     <p class="muted">Descrizioni e servizi di Airbnb: dati aperti di <a href="https://insideairbnb.com/get-the-data/" id="iaLink">Inside Airbnb</a>, licenza CC BY 4.0, analizzati dallo scan di bbb quando esce un'istantanea nuova. Titoli: scan giornaliero di bbb. Booking: solo i file che importi tu, che restano su questo telefono.</p>

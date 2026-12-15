@@ -160,6 +160,8 @@
   function amenity(t) {
     var k = String(t || "").trim().toLowerCase();
     if (AM[k]) return AM[k];
+    var req = /^(.+?)\s*[-\u2013]\s*available upon request$/i.exec(String(t || "").trim());
+    if (req) return amenity(req[1]) + " su richiesta";
     for (var i = 0; i < AM_RULES.length; i++) {
       var r = AM_RULES[i];
       if (!r[0].test(k)) continue;
@@ -185,7 +187,7 @@
     return list.slice().sort(function (a, b) { return b[f] - a[f]; });
   }
   function row(x, scale, o, side) {
-    var d = el("details", "w"), s = el("summary"), name = o.tr ? o.tr(x.testo) : x.testo;
+    var d = el("details", x.netta === false ? "w trend" : "w"), s = el("summary"), name = o.tr ? o.tr(x.testo) : x.testo;
     s.setAttribute("aria-label", name + ": " + pct(x.quota_migliori) + " dei migliori, " + pct(x.quota_altri) + " degli altri");
     s.appendChild(el("span", "word", name));
     var nums = el("span", "nums");
@@ -205,7 +207,8 @@
       d.dataset.filled = "1";
       var m = el("div", "more");
       m.appendChild(el("p", null, "Compare nel " + pct(x.quota_migliori) + " degli annunci " + o.best + " e nel " + pct(x.quota_altri) +
-        " di quelli " + o.rest + (o.hosts ? ", contando ogni host una volta sola." : ".")));
+        " di quelli " + o.rest + (o.hosts ? ", contando ogni host una volta sola." : ".") +
+        (x.netta === false ? " È una tendenza: la differenza è piccola e può essere caso." : " La differenza è netta: difficilmente è caso.")));
       m.appendChild(el("p", "sim", count(x.migliori, o.hosts ? x.host_migliori : null, o.best, true) + "; " +
         count(x.altri, o.hosts ? x.host_altri : null, o.rest, false) + "."));
       if (x.simili && x.simili.length) m.appendChild(el("p", "sim", "Di solito insieme a: " + x.simili.map(o.tr || String).join(", ")));
@@ -214,15 +217,25 @@
     });
     return d;
   }
+  /* righe con "Mostra tutte" oltre le prime n */
+  function rows(sec, items, n, id, scale, o, side) {
+    var all = !!ui.all[id], shown = all ? items : items.slice(0, n);
+    shown.forEach(function (x) { sec.appendChild(row(x, scale, o, side)); });
+    if (items.length > n) {
+      sec.appendChild(button("all", all ? "Mostra solo le prime " + n : "Mostra tutte e " + items.length, function () { ui.all[id] = !all; render(); }));
+    }
+  }
   function list(box, title, lead, items, scale, o, side) {
-    var sec = el("section", "list");
+    var sec = el("section", "list"), noun = o.noun || "parola", group = side === "piu" ? "i migliori" : "gli altri";
     sec.appendChild(el("h2", null, title));
     sec.appendChild(el("p", "lead", lead));
-    if (!items.length) { sec.appendChild(el("p", "none", "Nessuna " + (o.noun || "parola") + " con una differenza netta.")); box.appendChild(sec); return; }
-    var id = o.id + "." + side, all = !!ui.all[id], shown = all ? items : items.slice(0, SHOW);
-    shown.forEach(function (x) { sec.appendChild(row(x, scale, o, side)); });
-    if (items.length > SHOW) {
-      sec.appendChild(button("all", all ? "Mostra solo le prime " + SHOW : "Mostra tutte e " + items.length, function () { ui.all[id] = !all; render(); }));
+    var clear = items.filter(function (x) { return x.netta !== false; }), trend = items.filter(function (x) { return x.netta === false; });
+    if (clear.length) rows(sec, clear, SHOW, o.id + "." + side, scale, o, side);
+    else sec.appendChild(el("p", "none", "Nessuna " + noun + " è nettamente più frequente tra " + group + "."));
+    if (trend.length) {
+      sec.appendChild(el("h3", null, "Tendenze"));
+      sec.appendChild(el("p", "lead", "Differenze più piccole, che possono essere caso."));
+      rows(sec, trend, clear.length ? 5 : 10, o.id + "." + side + ".t", scale, o, side);
     }
     box.appendChild(sec);
   }
@@ -253,10 +266,18 @@
     box.appendChild(share);
   }
   function shareList(r, o) {
-    var tr = o.tr || String, lines = [o.title, "", "Più frequenti tra i migliori (" + o.best + " / " + o.rest + "):"];
-    sorted(r.piu, "piu").slice(0, 25).forEach(function (x) { lines.push("- " + tr(x.testo) + ": " + pct(x.quota_migliori) + " contro " + pct(x.quota_altri)); });
-    lines.push("", "Più frequenti tra gli altri:");
-    sorted(r.meno, "meno").slice(0, 15).forEach(function (x) { lines.push("- " + tr(x.testo) + ": " + pct(x.quota_altri) + " contro " + pct(x.quota_migliori)); });
+    var tr = o.tr || String, lines = [o.title];
+    function part(head, list, side, n) {
+      var clear = list.filter(function (x) { return x.netta !== false; }), trend = list.filter(function (x) { return x.netta === false; });
+      var line = function (x) {
+        return "- " + tr(x.testo) + ": " + (side === "piu" ? pct(x.quota_migliori) + " contro " + pct(x.quota_altri) : pct(x.quota_altri) + " contro " + pct(x.quota_migliori));
+      };
+      lines.push("", head + (clear.length ? ":" : ": nessuna differenza netta."));
+      clear.slice(0, n).forEach(function (x) { lines.push(line(x)); });
+      if (trend.length) { lines.push("Tendenze, che possono essere caso:"); trend.slice(0, 8).forEach(function (x) { lines.push(line(x)); }); }
+    }
+    part("Più frequenti tra i migliori (" + o.best + ", contro " + o.rest + ")", sorted(r.piu, "piu"), "piu", 25);
+    part("Più frequenti tra gli altri (" + o.rest + ", contro " + o.best + ")", sorted(r.meno, "meno"), "meno", 15);
     var text = lines.join("\n");
     if (A && A.shareText) { A.shareText(text); return; }
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast("Elenco copiato"); }, function () { toast("Non riesco a copiare l'elenco"); });
@@ -299,8 +320,8 @@
     f.appendChild(select(sets.map(function (k) { return [k, J.insiemi[k].nome]; }), prefs.set, "Annunci", function (val) { prefs.set = val; savePrefs(); render(); }));
     if (prefs.kind === "desc") {
       var langs = ["tutte", "it", "en"].filter(function (l) { return S.lingue[l]; });
-      if (langs.indexOf(prefs.lang) < 0) prefs.lang = "tutte";
-      f.appendChild(select(langs.map(function (l) { return [l, LANG[l]]; }), prefs.lang, "Lingua", function (val) { prefs.lang = val; savePrefs(); render(); }));
+      if (langs.indexOf(prefs.lang) < 0 || langs.length < 3) prefs.lang = "tutte";
+      if (langs.length === 3) f.appendChild(select(langs.map(function (l) { return [l, LANG[l]]; }), prefs.lang, "Lingua", function (val) { prefs.lang = val; savePrefs(); render(); }));
     }
     v.appendChild(f);
     var r = prefs.kind === "desc" ? S.lingue[prefs.lang] : S.servizi, s = dec(J.soglia || AIR_SOGLIA);
