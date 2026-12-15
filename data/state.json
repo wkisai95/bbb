@@ -122,5 +122,8 @@
   "stopped": "",
   "secs": 2738.5
  },
- "calibration_tried": "2026-11-16"
+ "calibration_tried": "2026-11-16",
+ "parole": {
+  "checked": "2026-12-15"
+ }
 }
