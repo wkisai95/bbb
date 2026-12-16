@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-16",
+ "started": "2026-12-15T23:29:45Z",
+ "stopped": "",
+ "windows": 66,
+ "census": 15,
+ "prices": 38812,
+ "details": 4,
+ "phases": [
+  {
+   "name": "offerta",
+   "requests": 3,
+   "secs": 5.1
+  },
+  {
+   "name": "date seguite",
+   "requests": 805,
+   "secs": 1347.8
+  },
+  {
+   "name": "date vicine",
+   "requests": 165,
+   "secs": 283.5
+  },
+  {
+   "name": "notti singole",
+   "requests": 21,
+   "secs": 37.8
+  },
+  {
+   "name": "date lontane ed eventi",
+   "requests": 276,
+   "secs": 476.3
+  },
+  {
+   "name": "capienze",
+   "requests": 5,
+   "secs": 22.5
+  }
+ ],
+ "single_windows": 21,
+ "track": {
+  "windows": 15,
+  "complete": 15,
+  "requests": 505,
+  "splits": 0,
+  "resplits": 5,
+  "found": 23862,
+  "expected": 24032
+ },
+ "price_extras": {
+  "prices": 44293,
+  "stripped": 0,
+  "tax": 0,
+  "cleaning": 0,
+  "service": 0,
+  "tax_eur": 0.0,
+  "cleaning_eur": 0.0,
+  "service_eur": 0.0,
+  "samples": []
+ },
+ "requests": 1277,
+ "errors": 1,
+ "error_samples": [
+  "HTTPError('HTTP Error 410: ')"
+ ],
+ "listings": 4276,
+ "secs": 2176.4,
+ "finished": "2026-12-16T00:06:01Z",
+ "windows_planned": 66,
+ "source": "AirbnbClient"
+}
