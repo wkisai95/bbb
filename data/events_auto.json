@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "sources": {
   "bolognafiere": false,
   "bolognawelcome": true
@@ -154,6 +154,21 @@
    "id": "simple-minds-2027-04-17",
    "night_first": "2027-04-17",
    "night_last": "2027-04-17"
+  },
+  {
+   "name": "Lazza",
+   "start": "2027-04-29",
+   "end": "2027-04-29",
+   "venue": "Unipol Arena",
+   "category": "concerto",
+   "weight": 1,
+   "source": "auto",
+   "note": "",
+   "nights_from": null,
+   "nights_to": null,
+   "id": "lazza-2027-04-29",
+   "night_first": "2027-04-29",
+   "night_last": "2027-04-29"
   },
   {
    "name": "Thirty Seconds To Mars",
