@@ -114,13 +114,13 @@
  "last_scan": "2026-12-19",
  "last_run": {
   "date": "2026-12-19",
-  "requests": 1590,
+  "requests": 1586,
   "errors": 0,
-  "prices": 33884,
+  "prices": 35689,
   "windows": 49,
-  "census": 8,
+  "census": 7,
   "stopped": "",
-  "secs": 2709.8
+  "secs": 2684.5
  },
  "calibration_tried": "2026-11-16",
  "parole": {

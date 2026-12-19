@@ -1,55 +1,55 @@
 {
  "date": "2026-12-19",
- "started": "2026-12-19T11:05:09Z",
+ "started": "2026-12-19T11:51:42Z",
  "stopped": "",
  "windows": 49,
- "census": 8,
- "prices": 33884,
- "details": 4,
+ "census": 7,
+ "prices": 35689,
+ "details": 0,
  "phases": [
   {
    "name": "offerta",
    "requests": 3,
-   "secs": 4.6
+   "secs": 4.2
   },
   {
    "name": "date seguite",
    "requests": 1250,
-   "secs": 2129.9
+   "secs": 2107.6
   },
   {
    "name": "date vicine",
    "requests": 165,
-   "secs": 283.6
+   "secs": 280.4
   },
   {
    "name": "notti singole",
    "requests": 21,
-   "secs": 34.2
+   "secs": 38.7
   },
   {
    "name": "date lontane ed eventi",
    "requests": 145,
-   "secs": 247.8
+   "secs": 249.7
   },
   {
    "name": "capienze",
-   "requests": 4,
-   "secs": 5.9
+   "requests": 0,
+   "secs": 0.0
   }
  ],
  "single_windows": 21,
  "track": {
   "windows": 15,
-  "complete": 8,
+  "complete": 7,
   "requests": 950,
   "splits": 2,
-  "resplits": 98,
-  "found": 22888,
-  "expected": 24475
+  "resplits": 97,
+  "found": 22785,
+  "expected": 24460
  },
  "price_extras": {
-  "prices": 50859,
+  "prices": 51249,
   "stripped": 0,
   "tax": 0,
   "cleaning": 0,
@@ -59,12 +59,12 @@
   "service_eur": 0.0,
   "samples": []
  },
- "requests": 1590,
+ "requests": 1586,
  "errors": 0,
  "error_samples": [],
  "listings": 4281,
- "secs": 2709.8,
- "finished": "2026-12-19T11:50:18Z",
+ "secs": 2684.5,
+ "finished": "2026-12-19T12:36:27Z",
  "windows_planned": 67,
  "source": "AirbnbClient"
 }
