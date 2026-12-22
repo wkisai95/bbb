@@ -1,18 +1,18 @@
 {
  "app_data_version": 1,
  "program": "1.0.0",
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "city": "Bologna",
- "last_scan": "2026-12-21",
+ "last_scan": "2026-12-22",
  "run": {
-  "date": "2026-12-21",
-  "requests": 1589,
+  "date": "2026-12-22",
+  "requests": 1590,
   "errors": 0,
-  "prices": 34412,
+  "prices": 33937,
   "windows": 49,
-  "census": 9,
+  "census": 7,
   "stopped": "",
-  "secs": 2706.8
+  "secs": 2695.0
  },
  "inside_airbnb": {
   "snapshot": "2026-09-19",
@@ -23,8 +23,8 @@
  },
  "has_model": true,
  "warnings": [],
- "scan_days": 37,
- "listings": 3278,
- "n_obs": 150983,
+ "scan_days": 38,
+ "listings": 3277,
+ "n_obs": 151174,
  "median_price": 124
 }
