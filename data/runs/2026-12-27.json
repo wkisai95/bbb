@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-27",
+ "started": "2026-12-27T10:32:10Z",
+ "stopped": "errore imprevisto: RuntimeError('Unable to locate StaysSearch bundle')",
+ "windows": 0,
+ "census": 0,
+ "prices": 0,
+ "details": 0,
+ "phases": [],
+ "track": {
+  "windows": 0,
+  "complete": 0,
+  "requests": 0,
+  "splits": 0,
+  "resplits": 0,
+  "found": 0,
+  "expected": 0
+ },
+ "price_extras": {
+  "prices": 0,
+  "stripped": 0,
+  "tax": 0,
+  "cleaning": 0,
+  "service": 0,
+  "tax_eur": 0.0,
+  "cleaning_eur": 0.0,
+  "service_eur": 0.0,
+  "samples": []
+ },
+ "requests": 2,
+ "errors": 0,
+ "error_samples": [],
+ "listings": 4294,
+ "secs": 2.4,
+ "finished": "2026-12-27T10:32:13Z",
+ "windows_planned": 65,
+ "source": "AirbnbClient"
+}
